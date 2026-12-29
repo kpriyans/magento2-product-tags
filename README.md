@@ -5,8 +5,8 @@ tags like `#office`, `#gift` or `#gym` on any product page, see all tags in
 **My Account → My Product Tags**, and click a tag to browse every product
 under it.
 
-Built by [Priyanshu Kumar](https://github.com/kpriyans), Magento 2 / Adobe
-Commerce developer.
+Built by [MageKraft](https://github.com/kpriyans) — Magento 2 / Adobe
+Commerce modules.
 
 ## Features
 
@@ -21,7 +21,7 @@ Commerce developer.
 - **Hyva-first frontend** — Tailwind classes + Alpine.js (`x-data`, `x-show`),
   no RequireJS/Knockout/jQuery; plain HTML forms, so it also works on Luma
 - **Admin config** — enable/disable, max tags per product, max tag length,
-  ACL-protected (**Stores → Configuration → Priyanshu → Product Tags**)
+  ACL-protected (**Stores → Configuration → MageKraft → Product Tags**)
 - **Service contract** — `ProductTagManagementInterface` for reuse in custom
   code, GraphQL/headless layers or themes
 - **Clean uninstall data model** — declarative schema, FK cascade when a
@@ -34,7 +34,7 @@ Commerce developer.
 | --- | --- |
 | Customer opens a product | "My Tags" box under the buy area |
 | Types `office`, clicks **Add Tag** | `POST producttags/tag/assign` (form-key protected) |
-| Tag created/reused + product linked | `priyanshu_product_tag` + `priyanshu_product_tag_item` |
+| Tag created/reused + product linked | `magekraft_product_tag` + `magekraft_product_tag_item` |
 | My Account → My Product Tags | Tag chips with counts |
 | Clicks `#office` | `producttags/tag/view/id/<id>` product grid |
 
@@ -51,9 +51,9 @@ Guests see a log-in prompt instead of the form.
 ### Manual (app/code)
 
 ```bash
-mkdir -p app/code/Priyanshu/ProductTags
+mkdir -p app/code/MageKraft/ProductTags
 # copy this repository's contents into that directory, then:
-bin/magento module:enable Priyanshu_ProductTags
+bin/magento module:enable MageKraft_ProductTags
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
@@ -61,15 +61,15 @@ bin/magento cache:flush
 ### Composer (once published to Packagist)
 
 ```bash
-composer require priyanshu/module-product-tags
-bin/magento module:enable Priyanshu_ProductTags
+composer require magekraft/module-product-tags
+bin/magento module:enable MageKraft_ProductTags
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
 ## Configuration
 
-**Stores → Configuration → Priyanshu → Product Tags**
+**Stores → Configuration → MageKraft → Product Tags**
 
 | Setting | Default | Description |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ bin/magento cache:flush
 ## Usage in custom code
 
 ```php
-use Priyanshu\ProductTags\Api\ProductTagManagementInterface;
+use MageKraft\ProductTags\Api\ProductTagManagementInterface;
 
 class Example
 {
@@ -99,10 +99,10 @@ class Example
 
 ## Database schema
 
-- `priyanshu_product_tag` — `tag_id`, `customer_id` (FK → `customer_entity`,
+- `magekraft_product_tag` — `tag_id`, `customer_id` (FK → `customer_entity`,
   cascade), `name`, `normalized_name`, timestamps;
   unique (`customer_id`, `normalized_name`)
-- `priyanshu_product_tag_item` — `item_id`, `tag_id` (FK, cascade),
+- `magekraft_product_tag_item` — `item_id`, `tag_id` (FK, cascade),
   `product_id` (FK → `catalog_product_entity`, cascade), `created_at`;
   unique (`tag_id`, `product_id`)
 
@@ -119,7 +119,7 @@ class Example
 
 ```bash
 vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist \
-  app/code/Priyanshu/ProductTags/Test/Unit
+  app/code/MageKraft/ProductTags/Test/Unit
 ```
 
 ## Screenshots

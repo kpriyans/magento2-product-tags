@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\ProductTags\Controller\Tag;
+namespace MageKraft\ProductTags\Controller\Tag;
 
 use Magento\Customer\Model\Session;
 use Magento\Framework\App\Action\Context;
@@ -10,7 +10,7 @@ use Magento\Framework\App\ResponseInterface;
 use Magento\Framework\Controller\ResultInterface;
 use Magento\Framework\Data\Form\FormKey\Validator as FormKeyValidator;
 use Magento\Framework\View\Result\PageFactory;
-use Priyanshu\ProductTags\Model\Config;
+use MageKraft\ProductTags\Model\Config;
 
 class Index extends AbstractTagAction implements HttpGetActionInterface
 {

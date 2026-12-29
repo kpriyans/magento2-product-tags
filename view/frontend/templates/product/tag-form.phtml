@@ -1,14 +1,14 @@
 <?php
 /** @var \Magento\Framework\View\Element\Template $block */
 /** @var \Magento\Framework\Escaper $escaper */
-/** @var \Priyanshu\ProductTags\ViewModel\ProductTagForm $viewModel */
+/** @var \MageKraft\ProductTags\ViewModel\ProductTagForm $viewModel */
 $viewModel = $block->getData('view_model');
 $product = $viewModel->getProduct();
 if (!$viewModel->isEnabled() || $product === null) {
     return;
 }
 ?>
-<div class="priyanshu-product-tag-form mt-6 rounded border border-gray-200 p-4" x-data="{ open: true }">
+<div class="magekraft-product-tag-form mt-6 rounded border border-gray-200 p-4" x-data="{ open: true }">
     <button type="button" class="flex w-full items-center justify-between font-semibold"
             @click="open = !open" :aria-expanded="open.toString()">
         <span><?= $escaper->escapeHtml(__('My Tags')) ?></span>
@@ -50,13 +50,13 @@ if (!$viewModel->isEnabled() || $product === null) {
                   class="flex gap-2">
                 <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($viewModel->getFormKey()) ?>"/>
                 <input type="hidden" name="product_id" value="<?= (int)$product->getId() ?>"/>
-                <label class="sr-only" for="priyanshu-tag-name"><?= $escaper->escapeHtml(__('Tag name')) ?></label>
-                <input id="priyanshu-tag-name" type="text" name="tag_name" required
+                <label class="sr-only" for="magekraft-tag-name"><?= $escaper->escapeHtml(__('Tag name')) ?></label>
+                <input id="magekraft-tag-name" type="text" name="tag_name" required
                        maxlength="<?= (int)$viewModel->getMaxTagLength() ?>"
-                       list="priyanshu-existing-tags"
+                       list="magekraft-existing-tags"
                        placeholder="<?= $escaper->escapeHtmlAttr(__('e.g. office, gift, gym')) ?>"
                        class="w-full rounded border border-gray-300 px-3 py-2"/>
-                <datalist id="priyanshu-existing-tags">
+                <datalist id="magekraft-existing-tags">
                     <?php foreach ($viewModel->getExistingTagNames() as $name): ?>
                         <option value="<?= $escaper->escapeHtmlAttr($name) ?>"></option>
                     <?php endforeach; ?>

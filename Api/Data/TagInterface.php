@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\ProductTags\Api\Data;
+namespace MageKraft\ProductTags\Api\Data;
 
 interface TagInterface
 {

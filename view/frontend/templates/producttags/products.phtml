@@ -1,12 +1,12 @@
 <?php
 /** @var \Magento\Framework\View\Element\Template $block */
 /** @var \Magento\Framework\Escaper $escaper */
-/** @var \Priyanshu\ProductTags\ViewModel\TagProducts $viewModel */
+/** @var \MageKraft\ProductTags\ViewModel\TagProducts $viewModel */
 $viewModel = $block->getData('view_model');
 $tag = $viewModel->getTag();
 $products = $viewModel->getProducts();
 ?>
-<div class="priyanshu-product-tags">
+<div class="magekraft-product-tags">
     <p class="mb-4">
         <a class="text-primary hover:underline" href="<?= $escaper->escapeUrl($block->getUrl('producttags/tag/index')) ?>">
             &larr; <?= $escaper->escapeHtml(__('All my tags')) ?>

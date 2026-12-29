@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\ProductTags\Model\ResourceModel\Tag;
+namespace MageKraft\ProductTags\Model\ResourceModel\Tag;
 
 use Magento\Framework\Model\ResourceModel\Db\Collection\AbstractCollection;
-use Priyanshu\ProductTags\Model\ResourceModel\Tag as TagResource;
-use Priyanshu\ProductTags\Model\Tag;
+use MageKraft\ProductTags\Model\ResourceModel\Tag as TagResource;
+use MageKraft\ProductTags\Model\Tag;
 
 class Collection extends AbstractCollection
 {

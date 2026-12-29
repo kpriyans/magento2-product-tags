@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\ProductTags\Model;
+namespace MageKraft\ProductTags\Model;
 
 use InvalidArgumentException;
 

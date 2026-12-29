@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\ProductTags\Controller\Tag;
+namespace MageKraft\ProductTags\Controller\Tag;
 
 use Magento\Customer\Model\Session;
 use Magento\Framework\App\Action\Context;
@@ -11,8 +11,8 @@ use Magento\Framework\Controller\ResultInterface;
 use Magento\Framework\Data\Form\FormKey\Validator as FormKeyValidator;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\View\Result\PageFactory;
-use Priyanshu\ProductTags\Api\ProductTagManagementInterface;
-use Priyanshu\ProductTags\Model\Config;
+use MageKraft\ProductTags\Api\ProductTagManagementInterface;
+use MageKraft\ProductTags\Model\Config;
 
 class View extends AbstractTagAction implements HttpGetActionInterface
 {

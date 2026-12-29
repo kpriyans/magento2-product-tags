@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\ProductTags\ViewModel;
+namespace MageKraft\ProductTags\ViewModel;
 
 use Magento\Catalog\Helper\Image as ImageHelper;
 use Magento\Catalog\Model\Product;
@@ -12,8 +12,8 @@ use Magento\Framework\Data\Form\FormKey;
 use Magento\Framework\Pricing\PriceCurrencyInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\StoreManagerInterface;
-use Priyanshu\ProductTags\Api\Data\TagInterface;
-use Priyanshu\ProductTags\Api\ProductTagManagementInterface;
+use MageKraft\ProductTags\Api\Data\TagInterface;
+use MageKraft\ProductTags\Api\ProductTagManagementInterface;
 
 class TagProducts implements ArgumentInterface
 {

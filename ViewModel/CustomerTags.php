@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\ProductTags\ViewModel;
+namespace MageKraft\ProductTags\ViewModel;
 
 use Magento\Customer\Model\Session;
 use Magento\Framework\Data\Form\FormKey;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
-use Priyanshu\ProductTags\Api\ProductTagManagementInterface;
+use MageKraft\ProductTags\Api\ProductTagManagementInterface;
 
 class CustomerTags implements ArgumentInterface
 {

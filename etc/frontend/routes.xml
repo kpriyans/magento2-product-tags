@@ -3,7 +3,7 @@
         xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
     <router id="standard">
         <route id="producttags" frontName="producttags">
-            <module name="Priyanshu_ProductTags"/>
+            <module name="MageKraft_ProductTags"/>
         </route>
     </router>
 </config>

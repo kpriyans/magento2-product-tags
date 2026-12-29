@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\ProductTags\Test\Unit\Model;
+namespace MageKraft\ProductTags\Test\Unit\Model;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
-use Priyanshu\ProductTags\Model\TagNormalizer;
+use MageKraft\ProductTags\Model\TagNormalizer;
 
 class TagNormalizerTest extends TestCase
 {

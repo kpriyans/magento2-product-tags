@@ -5,10 +5,10 @@
     <body>
         <referenceContainer name="content">
             <block class="Magento\Framework\View\Element\Template"
-                   name="priyanshu.producttags.list"
-                   template="Priyanshu_ProductTags::producttags/list.phtml">
+                   name="magekraft.producttags.list"
+                   template="MageKraft_ProductTags::producttags/list.phtml">
                 <arguments>
-                    <argument name="view_model" xsi:type="object">Priyanshu\ProductTags\ViewModel\CustomerTags</argument>
+                    <argument name="view_model" xsi:type="object">MageKraft\ProductTags\ViewModel\CustomerTags</argument>
                 </arguments>
             </block>
         </referenceContainer>

@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\ProductTags\Model;
+namespace MageKraft\ProductTags\Model;
 
 use Magento\Framework\Model\AbstractModel;
-use Priyanshu\ProductTags\Api\Data\TagInterface;
-use Priyanshu\ProductTags\Model\ResourceModel\Tag as TagResource;
+use MageKraft\ProductTags\Api\Data\TagInterface;
+use MageKraft\ProductTags\Model\ResourceModel\Tag as TagResource;
 
 class Tag extends AbstractModel implements TagInterface
 {

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\ProductTags\Model;
+namespace MageKraft\ProductTags\Model;
 
 use InvalidArgumentException;
 use Magento\Catalog\Api\ProductRepositoryInterface;
@@ -11,9 +11,9 @@ use Magento\Catalog\Model\ResourceModel\Product\CollectionFactory as ProductColl
 use Magento\Framework\App\ResourceConnection;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NoSuchEntityException;
-use Priyanshu\ProductTags\Api\Data\TagInterface;
-use Priyanshu\ProductTags\Api\ProductTagManagementInterface;
-use Priyanshu\ProductTags\Model\ResourceModel\Tag\CollectionFactory as TagCollectionFactory;
+use MageKraft\ProductTags\Api\Data\TagInterface;
+use MageKraft\ProductTags\Api\ProductTagManagementInterface;
+use MageKraft\ProductTags\Model\ResourceModel\Tag\CollectionFactory as TagCollectionFactory;
 
 class ProductTagManagement implements ProductTagManagementInterface
 {
@@ -79,7 +79,7 @@ class ProductTagManagement implements ProductTagManagementInterface
         $this->getOwnedTag($customerId, $tagId);
         $connection = $this->resourceConnection->getConnection();
         $connection->delete(
-            $this->resourceConnection->getTableName('priyanshu_product_tag_item'),
+            $this->resourceConnection->getTableName('magekraft_product_tag_item'),
             ['tag_id = ?' => $tagId, 'product_id = ?' => $productId]
         );
     }
@@ -96,11 +96,11 @@ class ProductTagManagement implements ProductTagManagementInterface
         $connection = $this->resourceConnection->getConnection();
         $select = $connection->select()
             ->from(
-                ['tag' => $this->resourceConnection->getTableName('priyanshu_product_tag')],
+                ['tag' => $this->resourceConnection->getTableName('magekraft_product_tag')],
                 ['tag_id', 'name']
             )
             ->joinLeft(
-                ['item' => $this->resourceConnection->getTableName('priyanshu_product_tag_item')],
+                ['item' => $this->resourceConnection->getTableName('magekraft_product_tag_item')],
                 'item.tag_id = tag.tag_id',
                 ['product_count' => new \Zend_Db_Expr('COUNT(item.item_id)')]
             )
@@ -125,7 +125,7 @@ class ProductTagManagement implements ProductTagManagementInterface
         $collection->addFieldToFilter('main_table.customer_id', $customerId)
             ->getSelect()
             ->join(
-                ['item' => $this->resourceConnection->getTableName('priyanshu_product_tag_item')],
+                ['item' => $this->resourceConnection->getTableName('magekraft_product_tag_item')],
                 'item.tag_id = main_table.tag_id AND item.product_id = ' . (int)$productId,
                 []
             )
@@ -149,7 +149,7 @@ class ProductTagManagement implements ProductTagManagementInterface
                 Visibility::VISIBILITY_BOTH,
             ]);
         $collection->getSelect()->join(
-            ['tag_item' => $this->resourceConnection->getTableName('priyanshu_product_tag_item')],
+            ['tag_item' => $this->resourceConnection->getTableName('magekraft_product_tag_item')],
             'tag_item.product_id = e.entity_id AND tag_item.tag_id = ' . (int)$tagId,
             []
         )->order('tag_item.created_at DESC');
@@ -181,7 +181,7 @@ class ProductTagManagement implements ProductTagManagementInterface
     {
         $connection = $this->resourceConnection->getConnection();
         $select = $connection->select()
-            ->from($this->resourceConnection->getTableName('priyanshu_product_tag_item'), ['item_id'])
+            ->from($this->resourceConnection->getTableName('magekraft_product_tag_item'), ['item_id'])
             ->where('tag_id = ?', $tagId)
             ->where('product_id = ?', $productId)
             ->limit(1);
@@ -193,11 +193,11 @@ class ProductTagManagement implements ProductTagManagementInterface
         $connection = $this->resourceConnection->getConnection();
         $select = $connection->select()
             ->from(
-                ['item' => $this->resourceConnection->getTableName('priyanshu_product_tag_item')],
+                ['item' => $this->resourceConnection->getTableName('magekraft_product_tag_item')],
                 [new \Zend_Db_Expr('COUNT(*)')]
             )
             ->join(
-                ['tag' => $this->resourceConnection->getTableName('priyanshu_product_tag')],
+                ['tag' => $this->resourceConnection->getTableName('magekraft_product_tag')],
                 'tag.tag_id = item.tag_id',
                 []
             )

@@ -1,11 +1,11 @@
 <?php
 /** @var \Magento\Framework\View\Element\Template $block */
 /** @var \Magento\Framework\Escaper $escaper */
-/** @var \Priyanshu\ProductTags\ViewModel\CustomerTags $viewModel */
+/** @var \MageKraft\ProductTags\ViewModel\CustomerTags $viewModel */
 $viewModel = $block->getData('view_model');
 $tags = $viewModel->getTags();
 ?>
-<div class="priyanshu-product-tags">
+<div class="magekraft-product-tags">
     <p class="mb-4 text-gray-600">
         <?= $escaper->escapeHtml(__('Your personal tags. Click a tag to see its products. Only you can see these.')) ?>
     </p>

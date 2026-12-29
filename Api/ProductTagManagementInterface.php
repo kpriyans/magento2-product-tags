@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\ProductTags\Api;
+namespace MageKraft\ProductTags\Api;
 
 use Magento\Catalog\Model\ResourceModel\Product\Collection as ProductCollection;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NoSuchEntityException;
-use Priyanshu\ProductTags\Api\Data\TagInterface;
+use MageKraft\ProductTags\Api\Data\TagInterface;
 
 /**
  * Personal (per-customer) product tags. Every method is ownership-scoped:

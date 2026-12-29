@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\ProductTags\Model;
+namespace MageKraft\ProductTags\Model;
 
 use Magento\Framework\Model\AbstractModel;
-use Priyanshu\ProductTags\Model\ResourceModel\TagItem as TagItemResource;
+use MageKraft\ProductTags\Model\ResourceModel\TagItem as TagItemResource;
 
 class TagItem extends AbstractModel
 {

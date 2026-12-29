@@ -7,7 +7,7 @@
                 <resource id="Magento_Backend::stores">
                     <resource id="Magento_Backend::stores_settings">
                         <resource id="Magento_Config::config">
-                            <resource id="Priyanshu_ProductTags::config" title="Product Tags"/>
+                            <resource id="MageKraft_ProductTags::config" title="Product Tags"/>
                         </resource>
                     </resource>
                 </resource>

@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace Priyanshu\ProductTags\Model;
+namespace MageKraft\ProductTags\Model;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
 
 class Config
 {
-    private const XML_ENABLED = 'priyanshu_producttags/general/enabled';
-    private const XML_MAX_TAGS = 'priyanshu_producttags/general/max_tags_per_product';
-    private const XML_MAX_LENGTH = 'priyanshu_producttags/general/max_tag_length';
+    private const XML_ENABLED = 'magekraft_producttags/general/enabled';
+    private const XML_MAX_TAGS = 'magekraft_producttags/general/max_tags_per_product';
+    private const XML_MAX_LENGTH = 'magekraft_producttags/general/max_tag_length';
 
     public function __construct(private readonly ScopeConfigInterface $scopeConfig)
     {

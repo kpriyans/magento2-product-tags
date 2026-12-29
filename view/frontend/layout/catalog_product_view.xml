@@ -5,11 +5,11 @@
         <!-- Sibling of the add-to-cart block in Hyva and Luma: no nested form. -->
         <referenceContainer name="product.info.main">
             <block class="Magento\Framework\View\Element\Template"
-                   name="priyanshu.producttags.form"
-                   template="Priyanshu_ProductTags::product/tag-form.phtml"
+                   name="magekraft.producttags.form"
+                   template="MageKraft_ProductTags::product/tag-form.phtml"
                    after="-">
                 <arguments>
-                    <argument name="view_model" xsi:type="object">Priyanshu\ProductTags\ViewModel\ProductTagForm</argument>
+                    <argument name="view_model" xsi:type="object">MageKraft\ProductTags\ViewModel\ProductTagForm</argument>
                 </arguments>
             </block>
         </referenceContainer>
