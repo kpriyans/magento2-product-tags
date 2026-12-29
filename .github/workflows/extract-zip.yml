@@ -18,10 +18,9 @@ jobs:
           SRC=$(find /tmp/extracted -name composer.json -printf '%h\n' | head -1)
           echo "SRC=$SRC"
           ls -la "$SRC"
-          grep -F '"name": "magekraft/module-product-tags"' "$SRC/composer.json"
-          grep -F 'MageKraft' "$SRC/composer.json"
-          grep -F 'MageKraft\\\\ProductTags\\\\' "$SRC/composer.json"
           cat "$SRC/composer.json"
+          grep -E '"name"[[:space:]]*:[[:space:]]*"magekraft/module-product-tags"' "$SRC/composer.json"
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['name']=='magekraft/module-product-tags', d['name']; k='MageKraft'+chr(92)+'ProductTags'+chr(92); assert k in d['autoload']['psr-4'], d['autoload']; print('Verified', d['name'], k)" "$SRC/composer.json"
           find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
           cp -a "$SRC"/. .
           rm -f magento2-product-tags.zip
