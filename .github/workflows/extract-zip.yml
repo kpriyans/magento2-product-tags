@@ -42,12 +42,12 @@ jobs:
           fi
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -a "$SRC"/. ./
-          find . -path ./.git -prune -o -type f -name '*.zip' -print -delete
+          find . -type f -name '*.zip' ! -path './.git/*' -print -delete
           rm -rf .github/workflows
           rmdir .github 2>/dev/null || true
           echo "Final tree:"
           find . -path ./.git -prune -o -print | sort
-          test -z "$(find . -path ./.git -prune -o -type f -name '*.zip' -print)"
+          test -z "$(find . -type f -name '*.zip' ! -path './.git/*' -print)"
           test ! -e .github/workflows
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
