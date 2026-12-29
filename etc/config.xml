@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <priyanshu_producttags>
+            <general>
+                <enabled>1</enabled>
+                <max_tags_per_product>10</max_tags_per_product>
+                <max_tag_length>32</max_tag_length>
+            </general>
+        </priyanshu_producttags>
+    </default>
+</config>

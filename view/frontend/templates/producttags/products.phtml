@@ -1,0 +1,50 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Priyanshu\ProductTags\ViewModel\TagProducts $viewModel */
+$viewModel = $block->getData('view_model');
+$tag = $viewModel->getTag();
+$products = $viewModel->getProducts();
+?>
+<div class="priyanshu-product-tags">
+    <p class="mb-4">
+        <a class="text-primary hover:underline" href="<?= $escaper->escapeUrl($block->getUrl('producttags/tag/index')) ?>">
+            &larr; <?= $escaper->escapeHtml(__('All my tags')) ?>
+        </a>
+    </p>
+
+    <?php if ($tag === null || $products === null || !$products->getSize()): ?>
+        <div class="rounded border border-dashed border-gray-300 p-6 text-center text-gray-500">
+            <?= $escaper->escapeHtml(__('No products under this tag yet.')) ?>
+        </div>
+    <?php else: ?>
+        <h2 class="mb-4 text-xl font-semibold">#<?= $escaper->escapeHtml($tag->getName()) ?>
+            <span class="text-sm font-normal text-gray-500">
+                (<?= (int)$products->getSize() ?> <?= $escaper->escapeHtml(__('products')) ?>)
+            </span>
+        </h2>
+        <ul class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+            <?php foreach ($products as $product): ?>
+                <li class="flex flex-col rounded border border-gray-200 bg-white p-3 shadow-sm">
+                    <a href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>" class="block">
+                        <img src="<?= $escaper->escapeUrl($viewModel->getImageUrl($product)) ?>"
+                             alt="<?= $escaper->escapeHtmlAttr($product->getName()) ?>"
+                             loading="lazy" width="400" height="400" class="mb-2 w-full rounded object-cover"/>
+                        <span class="font-medium text-gray-800 hover:underline">
+                            <?= $escaper->escapeHtml($product->getName()) ?>
+                        </span>
+                    </a>
+                    <span class="mt-1 font-semibold"><?= $escaper->escapeHtml($viewModel->formatPrice($product)) ?></span>
+                    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('producttags/tag/remove')) ?>" class="mt-2">
+                        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($viewModel->getFormKey()) ?>"/>
+                        <input type="hidden" name="tag_id" value="<?= (int)$tag->getTagId() ?>"/>
+                        <input type="hidden" name="product_id" value="<?= (int)$product->getId() ?>"/>
+                        <button type="submit" class="text-sm text-gray-500 hover:text-red-600 hover:underline">
+                            <?= $escaper->escapeHtml(__('Remove from this tag')) ?>
+                        </button>
+                    </form>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+</div>

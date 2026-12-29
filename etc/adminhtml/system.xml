@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="priyanshu" translate="label" sortOrder="900">
+            <label>Priyanshu</label>
+        </tab>
+        <section id="priyanshu_producttags" translate="label" sortOrder="20"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Tags</label>
+            <tab>priyanshu</tab>
+            <resource>Priyanshu_ProductTags::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Product Tags</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="max_tags_per_product" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Max Tags Per Product (per customer)</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <comment>Stops tag spam. Default: 10.</comment>
+                </field>
+                <field id="max_tag_length" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Max Tag Length</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <comment>Characters. Default: 32.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

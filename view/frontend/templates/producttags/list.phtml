@@ -1,0 +1,41 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Priyanshu\ProductTags\ViewModel\CustomerTags $viewModel */
+$viewModel = $block->getData('view_model');
+$tags = $viewModel->getTags();
+?>
+<div class="priyanshu-product-tags">
+    <p class="mb-4 text-gray-600">
+        <?= $escaper->escapeHtml(__('Your personal tags. Click a tag to see its products. Only you can see these.')) ?>
+    </p>
+
+    <?php if (!$tags): ?>
+        <div class="rounded border border-dashed border-gray-300 p-6 text-center text-gray-500">
+            <p class="font-medium"><?= $escaper->escapeHtml(__('No tags yet.')) ?></p>
+            <p><?= $escaper->escapeHtml(__('Open any product and add your first tag, for example "office", "gift" or "gym".')) ?></p>
+        </div>
+    <?php else: ?>
+        <ul class="flex flex-wrap gap-3" x-data>
+            <?php foreach ($tags as $tag): ?>
+                <li class="flex items-center gap-2 rounded-full border border-gray-300 bg-white py-1 pl-4 pr-1 shadow-sm">
+                    <a class="font-medium text-gray-800 hover:text-primary hover:underline"
+                       href="<?= $escaper->escapeUrl($block->getUrl('producttags/tag/view', ['id' => $tag['tag_id']])) ?>">
+                        #<?= $escaper->escapeHtml($tag['name']) ?>
+                        <span class="ml-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
+                            <?= (int)$tag['product_count'] ?>
+                        </span>
+                    </a>
+                    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('producttags/tag/delete')) ?>"
+                          @submit="if (!confirm('<?= $escaper->escapeJs(__('Delete this tag and remove it from all products?')) ?>')) $event.preventDefault()">
+                        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($viewModel->getFormKey()) ?>"/>
+                        <input type="hidden" name="tag_id" value="<?= (int)$tag['tag_id'] ?>"/>
+                        <button type="submit" title="<?= $escaper->escapeHtmlAttr(__('Delete tag')) ?>"
+                                class="rounded-full px-2 py-1 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                                aria-label="<?= $escaper->escapeHtmlAttr(__('Delete tag %1', $tag['name'])) ?>">&times;</button>
+                    </form>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+</div>

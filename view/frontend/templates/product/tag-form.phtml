@@ -1,0 +1,74 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Priyanshu\ProductTags\ViewModel\ProductTagForm $viewModel */
+$viewModel = $block->getData('view_model');
+$product = $viewModel->getProduct();
+if (!$viewModel->isEnabled() || $product === null) {
+    return;
+}
+?>
+<div class="priyanshu-product-tag-form mt-6 rounded border border-gray-200 p-4" x-data="{ open: true }">
+    <button type="button" class="flex w-full items-center justify-between font-semibold"
+            @click="open = !open" :aria-expanded="open.toString()">
+        <span><?= $escaper->escapeHtml(__('My Tags')) ?></span>
+        <span x-text="open ? '−' : '+'" aria-hidden="true"></span>
+    </button>
+
+    <div x-show="open" x-cloak class="mt-3">
+        <?php if (!$viewModel->isLoggedIn()): ?>
+            <p class="text-sm text-gray-600">
+                <a class="text-primary hover:underline"
+                   href="<?= $escaper->escapeUrl($block->getUrl('customer/account/login')) ?>">
+                    <?= $escaper->escapeHtml(__('Log in')) ?>
+                </a>
+                <?= $escaper->escapeHtml(__('to tag this product and find it later in My Account.')) ?>
+            </p>
+        <?php else: ?>
+            <?php $assignedTags = $viewModel->getAssignedTags(); ?>
+            <?php if ($assignedTags): ?>
+                <ul class="mb-3 flex flex-wrap gap-2">
+                    <?php foreach ($assignedTags as $tag): ?>
+                        <li class="flex items-center gap-1 rounded-full bg-gray-100 py-0.5 pl-3 pr-1 text-sm">
+                            <a class="hover:underline"
+                               href="<?= $escaper->escapeUrl($block->getUrl('producttags/tag/view', ['id' => $tag->getTagId()])) ?>">
+                                #<?= $escaper->escapeHtml($tag->getName()) ?>
+                            </a>
+                            <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('producttags/tag/remove')) ?>">
+                                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($viewModel->getFormKey()) ?>"/>
+                                <input type="hidden" name="tag_id" value="<?= (int)$tag->getTagId() ?>"/>
+                                <input type="hidden" name="product_id" value="<?= (int)$product->getId() ?>"/>
+                                <button type="submit" class="rounded-full px-1.5 text-gray-400 hover:text-red-600"
+                                        aria-label="<?= $escaper->escapeHtmlAttr(__('Remove tag %1', $tag->getName())) ?>">&times;</button>
+                            </form>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+
+            <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('producttags/tag/assign')) ?>"
+                  class="flex gap-2">
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($viewModel->getFormKey()) ?>"/>
+                <input type="hidden" name="product_id" value="<?= (int)$product->getId() ?>"/>
+                <label class="sr-only" for="priyanshu-tag-name"><?= $escaper->escapeHtml(__('Tag name')) ?></label>
+                <input id="priyanshu-tag-name" type="text" name="tag_name" required
+                       maxlength="<?= (int)$viewModel->getMaxTagLength() ?>"
+                       list="priyanshu-existing-tags"
+                       placeholder="<?= $escaper->escapeHtmlAttr(__('e.g. office, gift, gym')) ?>"
+                       class="w-full rounded border border-gray-300 px-3 py-2"/>
+                <datalist id="priyanshu-existing-tags">
+                    <?php foreach ($viewModel->getExistingTagNames() as $name): ?>
+                        <option value="<?= $escaper->escapeHtmlAttr($name) ?>"></option>
+                    <?php endforeach; ?>
+                </datalist>
+                <button type="submit"
+                        class="shrink-0 rounded bg-primary px-4 py-2 font-medium text-white hover:opacity-90">
+                    <?= $escaper->escapeHtml(__('Add Tag')) ?>
+                </button>
+            </form>
+            <p class="mt-2 text-xs text-gray-500">
+                <?= $escaper->escapeHtml(__('Tags are private to your account.')) ?>
+            </p>
+        <?php endif; ?>
+    </div>
+</div>
