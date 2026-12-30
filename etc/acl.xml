@@ -4,6 +4,12 @@
     <acl>
         <resources>
             <resource id="Magento_Backend::admin">
+                <resource id="Magento_Catalog::catalog">
+                    <resource id="MageKraft_ProductTags::tags" title="Product Tags">
+                        <resource id="MageKraft_ProductTags::manage_tags" title="Manage Tags"/>
+                        <resource id="MageKraft_ProductTags::pending_tags" title="Pending Tags"/>
+                    </resource>
+                </resource>
                 <resource id="Magento_Backend::stores">
                     <resource id="Magento_Backend::stores_settings">
                         <resource id="Magento_Config::config">

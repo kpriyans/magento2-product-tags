@@ -7,6 +7,7 @@
         <column xsi:type="int" name="customer_id" padding="10" unsigned="true" nullable="false" comment="Customer ID"/>
         <column xsi:type="varchar" name="name" length="64" nullable="false" comment="Display name"/>
         <column xsi:type="varchar" name="normalized_name" length="64" nullable="false" comment="Lowercase normalized name"/>
+        <column xsi:type="varchar" name="status" length="20" nullable="false" default="pending" comment="Moderation status: pending/approved/rejected"/>
         <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
         <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At"/>
         <constraint xsi:type="primary" referenceId="PRIMARY">
@@ -21,6 +22,9 @@
                     referenceTable="customer_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
         <index referenceId="MAGEKRAFT_PRODUCT_TAG_CUSTOMER_ID" indexType="btree">
             <column name="customer_id"/>
+        </index>
+        <index referenceId="MAGEKRAFT_PRODUCT_TAG_STATUS" indexType="btree">
+            <column name="status"/>
         </index>
     </table>
     <table name="magekraft_product_tag_item" resource="default" engine="innodb"

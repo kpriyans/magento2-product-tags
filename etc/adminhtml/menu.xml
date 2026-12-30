@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="MageKraft_ProductTags::manage_tags"
+             title="Manage Tags"
+             module="MageKraft_ProductTags"
+             sortOrder="60"
+             parent="Magento_Catalog::catalog"
+             action="magekraft_producttags/tag/index"
+             resource="MageKraft_ProductTags::manage_tags"/>
+        <add id="MageKraft_ProductTags::pending_tags"
+             title="Pending Tags"
+             module="MageKraft_ProductTags"
+             sortOrder="61"
+             parent="Magento_Catalog::catalog"
+             action="magekraft_producttags/tag/pending"
+             resource="MageKraft_ProductTags::pending_tags"/>
+    </menu>
+</config>

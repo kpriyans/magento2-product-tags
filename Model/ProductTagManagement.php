@@ -14,6 +14,7 @@ use Magento\Framework\Exception\NoSuchEntityException;
 use MageKraft\ProductTags\Api\Data\TagInterface;
 use MageKraft\ProductTags\Api\ProductTagManagementInterface;
 use MageKraft\ProductTags\Model\ResourceModel\Tag\CollectionFactory as TagCollectionFactory;
+use MageKraft\ProductTags\Model\Tag\Status;
 
 class ProductTagManagement implements ProductTagManagementInterface
 {
@@ -62,7 +63,8 @@ class ProductTagManagement implements ProductTagManagementInterface
             $tag = $this->tagFactory->create();
             $tag->setCustomerId($customerId)
                 ->setName($displayName)
-                ->setNormalizedName($normalized);
+                ->setNormalizedName($normalized)
+                ->setStatus(Status::PENDING);
             $tag->save();
         }
 

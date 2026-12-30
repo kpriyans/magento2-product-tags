@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Manage Tags grid: all tags -->
+    <virtualType name="MageKraft\ProductTags\Ui\DataProvider\TagListingDataProvider"
+                 type="MageKraft\ProductTags\Ui\DataProvider\TagDataProvider">
+        <arguments>
+        </arguments>
+    </virtualType>
+    <!-- Pending Tags grid: only status = pending -->
+    <virtualType name="MageKraft\ProductTags\Ui\DataProvider\PendingTagListingDataProvider"
+                 type="MageKraft\ProductTags\Ui\DataProvider\TagDataProvider">
+        <arguments>
+            <argument name="statusFilter" xsi:type="string">pending</argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="magekraft_producttags_tag_listing_data_source" xsi:type="string">MageKraft\ProductTags\Model\ResourceModel\Tag\Grid\Collection</item>
+                <item name="magekraft_producttags_pending_tag_listing_data_source" xsi:type="string">MageKraft\ProductTags\Model\ResourceModel\Tag\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

@@ -57,4 +57,15 @@ class Tag extends AbstractModel implements TagInterface
     {
         return $this->setData(self::NORMALIZED_NAME, $normalizedName);
     }
+
+    public function getStatus(): ?string
+    {
+        $value = $this->getData(self::STATUS);
+        return $value === null ? null : (string)$value;
+    }
+
+    public function setStatus(string $status): TagInterface
+    {
+        return $this->setData(self::STATUS, $status);
+    }
 }

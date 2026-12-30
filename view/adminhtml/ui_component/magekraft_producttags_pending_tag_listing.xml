@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">magekraft_producttags_pending_tag_listing.magekraft_producttags_pending_tag_listing_data_source</item>
+            <item name="deps" xsi:type="string">magekraft_producttags_pending_tag_listing.magekraft_producttags_pending_tag_listing_data_source</item>
+        </item>
+        <item name="spinner" xsi:type="string">magekraft_producttags_pending_tag_listing_columns</item>
+        <item name="buttons" xsi:type="array"/>
+    </argument>
+    <settings>
+        <deps>
+            <dep>magekraft_producttags_pending_tag_listing.magekraft_producttags_pending_tag_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="magekraft_producttags_pending_tag_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">tag_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>MageKraft_ProductTags::pending_tags</aclResource>
+        <dataProvider class="MageKraft\ProductTags\Ui\DataProvider\PendingTagListingDataProvider" name="magekraft_producttags_pending_tag_listing_data_source">
+            <settings>
+                <requestFieldName>tag_id</requestFieldName>
+                <primaryFieldName>tag_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters">
+            <filterSelect name="status" provider="${ $.parentName }">
+                <settings>
+                    <options class="MageKraft\ProductTags\Model\Tag\Status"/>
+                    <caption translate="true">Select...</caption>
+                    <label translate="true">Status</label>
+                    <dataScope>status</dataScope>
+                </settings>
+            </filterSelect>
+            <filterInput name="name" provider="${ $.parentName }">
+                <settings>
+                    <label translate="true">Tag</label>
+                </settings>
+            </filterInput>
+            <filterInput name="customer_email" provider="${ $.parentName }">
+                <settings>
+                    <label translate="true">Customer Email</label>
+                </settings>
+            </filterInput>
+        </filters>
+        <paging name="listing_paging"/>
+        <massaction name="listing_massaction" component="Magento_Ui/js/grid/tree-massactions">
+            <settings>
+                <indexField>tag_id</indexField>
+            </settings>
+            <action name="approve">
+                <settings>
+                    <confirm>
+                        <message translate="true">Approve selected tags?</message>
+                        <title translate="true">Approve tags</title>
+                    </confirm>
+                    <url path="magekraft_producttags/tag/massApprove"/>
+                    <type>approve</type>
+                    <label translate="true">Approve</label>
+                </settings>
+            </action>
+            <action name="reject">
+                <settings>
+                    <confirm>
+                        <message translate="true">Reject selected tags?</message>
+                        <title translate="true">Reject tags</title>
+                    </confirm>
+                    <url path="magekraft_producttags/tag/massReject"/>
+                    <type>reject</type>
+                    <label translate="true">Reject</label>
+                </settings>
+            </action>
+            <action name="delete">
+                <settings>
+                    <confirm>
+                        <message translate="true">Delete selected tags and their product assignments?</message>
+                        <title translate="true">Delete tags</title>
+                    </confirm>
+                    <url path="magekraft_producttags/tag/massDelete"/>
+                    <type>delete</type>
+                    <label translate="true">Delete</label>
+                </settings>
+            </action>
+        </massaction>
+    </listingToolbar>
+    <columns name="magekraft_producttags_pending_tag_listing_columns">
+        <settings>
+            <childDefaults>
+                <param name="fieldAction" xsi:type="array">
+                    <item name="provider" xsi:type="string">magekraft_producttags_pending_tag_listing.magekraft_producttags_pending_tag_listing_columns.actions</item>
+                    <item name="target" xsi:type="string">applyAction</item>
+                    <item name="params" xsi:type="array">
+                        <item name="0" xsi:type="string">edit</item>
+                        <item name="1" xsi:type="string">${ $.$data.rowIndex }</item>
+                    </item>
+                </param>
+            </childDefaults>
+        </settings>
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>tag_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="tag_id">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">ID</label>
+                <sorting>desc</sorting>
+            </settings>
+        </column>
+        <column name="name">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Tag</label>
+            </settings>
+        </column>
+        <column name="customer_name">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Customer</label>
+            </settings>
+        </column>
+        <column name="customer_email">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Customer Email</label>
+            </settings>
+        </column>
+        <column name="product_count">
+            <settings>
+                <label translate="true">Products</label>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        <column name="status" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <filter>select</filter>
+                <options class="MageKraft\ProductTags\Model\Tag\Status"/>
+                <dataType>select</dataType>
+                <label translate="true">Status</label>
+            </settings>
+        </column>
+        <column name="created_at" class="Magento\Ui\Component\Listing\Columns\Date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Created</label>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="MageKraft\ProductTags\Ui\Component\Listing\Column\TagActions">
+            <settings>
+                <indexField>tag_id</indexField>
+                <label translate="true">Actions</label>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

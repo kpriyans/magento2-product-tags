@@ -22,6 +22,12 @@ Commerce modules.
   no RequireJS/Knockout/jQuery; plain HTML forms, so it also works on Luma
 - **Admin config** — enable/disable, max tags per product, max tag length,
   ACL-protected (**Stores → Configuration → MageKraft → Product Tags**)
+- **Admin tag moderation (Magento 1 style)** — **Catalog → Manage Tags**
+  lists every customer tag (customer, product count, status) and
+  **Catalog → Pending Tags** lists only tags awaiting moderation.
+  New tags start as **pending**; admins can **approve / reject / delete**
+  per row or via mass actions. Tags stay private to their owner, so
+  status never hides a tag from the customer who created it
 - **Service contract** — `ProductTagManagementInterface` for reuse in custom
   code, GraphQL/headless layers or themes
 - **Clean uninstall data model** — declarative schema, FK cascade when a
@@ -67,6 +73,21 @@ bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
+## Admin moderation
+
+**Catalog → Manage Tags** — all tags with customer name/email, product
+count, status and created date; filter by tag, customer email or status.
+**Catalog → Pending Tags** — the same grid pre-filtered to
+`status = pending`, like Magento 1. Row and mass actions:
+**Approve**, **Reject**, **Delete** (delete also removes product
+assignments via FK cascade). ACL resources:
+`MageKraft_ProductTags::manage_tags` and
+`MageKraft_ProductTags::pending_tags` under Catalog.
+
+Existing installs: run `bin/magento setup:upgrade` after updating —
+declarative schema adds the `status` column (existing tags become
+`pending`).
+
 ## Configuration
 
 **Stores → Configuration → MageKraft → Product Tags**
@@ -100,7 +121,8 @@ class Example
 ## Database schema
 
 - `magekraft_product_tag` — `tag_id`, `customer_id` (FK → `customer_entity`,
-  cascade), `name`, `normalized_name`, timestamps;
+  cascade), `name`, `normalized_name`, `status`
+  (`pending`/`approved`/`rejected`, default `pending`), timestamps;
   unique (`customer_id`, `normalized_name`)
 - `magekraft_product_tag_item` — `item_id`, `tag_id` (FK, cascade),
   `product_id` (FK → `catalog_product_entity`, cascade), `created_at`;

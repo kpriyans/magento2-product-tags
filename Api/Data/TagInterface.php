@@ -9,6 +9,7 @@ interface TagInterface
     public const CUSTOMER_ID = 'customer_id';
     public const NAME = 'name';
     public const NORMALIZED_NAME = 'normalized_name';
+    public const STATUS = 'status';
     public const CREATED_AT = 'created_at';
     public const UPDATED_AT = 'updated_at';
 
@@ -27,4 +28,8 @@ interface TagInterface
     public function getNormalizedName(): ?string;
 
     public function setNormalizedName(string $normalizedName): self;
+
+    public function getStatus(): ?string;
+
+    public function setStatus(string $status): self;
 }
